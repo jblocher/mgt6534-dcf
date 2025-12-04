@@ -4,7 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a professional multi-page Streamlit web application for **complete Discounted Cash Flow (DCF) valuation** of publicly traded companies. The application provides a three-step workflow:
+This is a professional multi-page Streamlit web application for **complete Discounted Cash Flow (DCF) valuation** of publicly traded companies.
+
+**Live App:** https://mgt6534-dcf-nljsy2cj7pibrcjnia8dtg.streamlit.app
+
+**GitHub Repo:** https://github.com/jblocher/mgt6534-dcf
+
+The application provides a three-step workflow:
 
 1. **WACC Calculator**: Calculate Weighted Average Cost of Capital using CAPM and credit spreads
 2. **Historical Analysis**: Analyze growth rates, margins, and reinvestment patterns from financial statements
@@ -385,13 +391,26 @@ NOPAT × (1 - Reinvestment_Rate) = FCF
 4. Build DCF model with informed assumptions
 5. Iterate: adjust assumptions, review sensitivity
 
-## Deployment Notes
+## Deployment
 
-**Streamlit Cloud Deployment**:
-- Set entry point to `Home.py`
-- Ensure all dependencies in requirements.txt
-- Theme configured via .streamlit/config.toml
+### Live Deployment
+
+The app is deployed on **Streamlit Community Cloud**:
+- **URL:** https://mgt6534-dcf-nljsy2cj7pibrcjnia8dtg.streamlit.app
+- **GitHub:** https://github.com/jblocher/mgt6534-dcf
+- Auto-deploys on push to `main` branch
+
+### Streamlit Cloud Configuration
+
+- **Entry point:** `Home.py`
+- **Branch:** `main`
+- All dependencies in `requirements.txt`
+- Theme configured via `.streamlit/config.toml`
 - No secrets needed (risk-free rate is manual input)
+
+### Why Streamlit Cloud (Not Vercel)
+
+Vercel doesn't support Streamlit apps natively. Streamlit Community Cloud is free and purpose-built for Streamlit applications.
 
 **Performance Considerations**:
 - Caching reduces Yahoo Finance API load significantly

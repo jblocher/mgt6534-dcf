@@ -1,86 +1,89 @@
-# DCF Valuation Platform - Streamlit App
+# DCF Valuation Platform
 
-A professional multi-page web application for complete Discounted Cash Flow (DCF) valuation of publicly traded companies.
+A professional multi-page Streamlit application for complete Discounted Cash Flow (DCF) valuation of publicly traded companies.
 
-## 🚨 TROUBLESHOOTING
+## 🌐 Live Demo
 
-**If the app stops working or shows errors, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md) immediately!**
+**[Launch the App on Streamlit Cloud](https://mgt6534-dcf-nljsy2cj7pibrcjnia8dtg.streamlit.app)**
 
-Most issues are caused by Yahoo Finance blocking requests. The troubleshooting guide shows how to fix this in 2 minutes.
+## Features
 
-## What This App Does
+### 📊 Step 1: WACC Calculator
+- Calculate Weighted Average Cost of Capital using real market data
+- Beta regression against S&P 500 with 95% confidence intervals
+- CAPM-based cost of equity estimation
+- Credit spread lookup for cost of debt
+- Interactive beta slider for sensitivity testing
 
-This application:
-- Calculates WACC using real market data
-- Uses CAPM to estimate the cost of equity
-- Performs beta regression against the S&P 500
-- Shows confidence intervals for your estimates
-- Displays all intermediate calculations
+### 📈 Step 2: Historical Analysis
+- Analyze revenue growth trends and patterns
+- Track margin evolution (Gross, EBIT, EBITDA)
+- Calculate reinvestment rates and capital efficiency
+- Interactive Plotly visualizations
 
-## How to Run Locally
+### 💰 Step 3: DCF Valuation
+- Build complete DCF model with customizable projections
+- Terminal value calculation using Gordon Growth Model
+- Sensitivity analysis (WACC vs Terminal Growth heatmap)
+- Stock price visualization with DCF valuation bands
+- Automatic investment recommendation
 
-### Step 1: Install Required Packages
+## 🚨 Troubleshooting
 
-Open your terminal/command prompt and run:
+**If the app shows errors, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md)!**
+
+Most issues are caused by Yahoo Finance rate limiting. Quick fixes:
+1. Upgrade yfinance: `pip install --upgrade yfinance` (requires ≥0.2.66)
+2. Wait 10-15 minutes if rate limited
+3. Clear Streamlit cache (menu → Clear cache)
+
+## Running Locally
+
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 2: Get a FRED API Key (Free!)
-
-1. Go to https://fred.stlouisfed.org/
-2. Create a free account
-3. Go to "My Account" → "API Keys"
-4. Generate a new API key
-5. Copy it (you'll paste it into the app)
-
-### Step 3: Run the App
-
-In your terminal, run:
+### Run the App
 
 ```bash
-streamlit run app.py
+streamlit run Home.py
 ```
 
-The app will automatically open in your web browser at `http://localhost:8501`
-
-### Step 4: Use the App
-
-1. Enter your FRED API key in the sidebar
-2. Choose a stock ticker (e.g., MSFT, AAPL, GOOGL)
-3. Select the credit rating
-4. Adjust EMRP and tax rate if needed
-5. Click "Calculate WACC"
-
-## Deploying to Vercel (Make it Public!)
-
-Coming soon - instructions for deploying this app so anyone can access it on the web!
+The app opens at `http://localhost:8501`
 
 ## Project Structure
 
 ```
-.
-├── app.py              # Main Streamlit application
-├── requirements.txt    # Python dependencies
-└── README.md          # This file
+├── Home.py                              # Landing page (entry point)
+├── pages/
+│   ├── 1_📊_WACC_Calculator.py          # Step 1: WACC calculation
+│   ├── 2_📈_Historical_Analysis.py      # Step 2: Historical metrics
+│   └── 3_💰_DCF_Valuation.py            # Step 3: DCF model
+├── .streamlit/
+│   └── config.toml                      # Theme configuration
+├── requirements.txt                     # Python dependencies
+├── CLAUDE.md                            # Technical documentation
+├── TROUBLESHOOTING.md                   # Common issues & solutions
+└── README.md                            # This file
 ```
 
-## Troubleshooting
+## Technology Stack
 
-**Problem:** "Module not found" error  
-**Solution:** Make sure you ran `pip install -r requirements.txt`
+- **Framework:** Streamlit 1.28+
+- **Data:** Yahoo Finance (yfinance 0.2.66+)
+- **Analysis:** pandas, numpy, statsmodels
+- **Visualization:** Plotly, Matplotlib
+- **Deployment:** Streamlit Community Cloud
 
-**Problem:** "Invalid ticker symbol"  
-**Solution:** Check that the ticker exists on Yahoo Finance
+## Usage Tips
 
-**Problem:** FRED API error  
-**Solution:** Verify your API key is correct and active
+1. **Start with WACC Calculator** - Calculate your discount rate first
+2. **Review Historical Analysis** - Understand the company's financial trends
+3. **Build DCF Model** - WACC auto-populates from Step 1
+4. **Test Sensitivity** - Use the heatmap to stress-test assumptions
 
-## Next Steps
+## License
 
-Want to extend this project? Try:
-- Adding more visualization options
-- Comparing multiple companies
-- Integrating historical WACC trends
-- Adding the full DCF model
+Educational and analytical purposes only. Not financial advice.
